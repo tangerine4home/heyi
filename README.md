@@ -1,0 +1,178 @@
+# Héyì (合议)
+
+**Multi-model output enhancement layer for personal AI agents.**
+
+You've installed your agent. You've locked down the sandbox. You've configured
+the allowlists. Your agent still hallucinated a report and you acted on it
+before anyone caught it.
+
+Now what?
+
+---
+
+## The problem
+
+Every guardrail in the AI agent ecosystem solves the same problem: **stopping
+your agent from doing something dangerous.**
+
+None of them solve the other problem: **your agent doing something wrong with
+complete confidence.** A hallucinated report doesn't trigger a guardrail. A
+confidently wrong answer looks exactly like a right one. And a single-agent
+system has nobody to catch it.
+
+---
+
+## What Héyì does
+
+Héyì adds structured review between two different models — with human
+oversight — before consequential action. We call this the **three-body
+architecture**:
+
+**The Executor Layer** — an autonomous agent (like [OpenClaw](https://openclaw.ai)
+or any personal agent). Runs on a schedule, touches real systems, operates
+within a sandbox. It can read broadly but write only within its workspace.
+It cannot modify its own code — that requires the strategist and human.
+
+**The Strategist Layer** — a reactive agent capable of reasoning, building,
+and debugging. In Héyì, it works through confer and human approval. Its
+hypotheses get grounded by the executor's operational reality. In one session,
+the strategist was guessing at a bug. One confer call to the executor — who
+traced its own code — found the exact issue.
+
+**The Principal** — the human. Not a passive observer. Pushes back with
+practical knowledge, business acumen, and common sense that AI cannot have.
+Reviews each confer round, challenges assumptions, and closes the loop.
+
+```
+┌─────────────────┐     ┌──────────────┐     ┌─────────────────┐
+│ Executor Layer   │◄───►│ Confer relay  │◄───►│ Strategist Layer│
+│  (autonomous)    │     │ (1-3 rounds)  │     │   (reactive)    │
+│                  │     └──────┬───────┘     │                  │
+│ • Sandbox bound  │            │ visible     │ • Reviews plans   │
+│ • Can't self-mod │            ▼             │ • Builds code     │
+│ • Runs on sched  │     ┌──────────────┐     │ • Tool-limited    │
+└────────┬─────────┘     │   WhatsApp   │     └────────┬─────────┘
+         │               │  (confer     │              │
+         │ operates      │  monitor)    │    approves  │
+         │ real systems  └──────┬───────┘    changes   │
+         │                      │                      │
+         │               ┌──────▼───────┐              │
+         └──────────────►│   Principal   │◄─────────────┘
+                         │   (human)     │
+                         │ reviews,      │
+                         │ pushes back,  │
+                         │ closes loop   │
+                         └───────────────┘
+```
+
+---
+
+## The confer protocol
+
+The heart of Héyì — a three-way collaboration, not just two AIs talking.
+The executor invokes the strategist. They discuss. The principal reviews,
+pushes back, and decides — close the loop or go another round. In our
+current workflow, most tasks converge within about three rounds.
+
+**What confer does that single-agent systems can't:**
+- Catch hallucinated output the other model spots
+- Ground over-engineered proposals with operational reality
+- Trace real bugs instead of guessing at hypotheses
+- Surface ambiguity instead of hallucinating past it
+- Harden proposals — catch blind spots and tone down over-ambitious claims
+
+The relay is a small Python script. It sends a message to the executor's
+WhatsApp, polls the database for the reply, and returns it to the strategist.
+Each round takes a few minutes. The human-facing conversation happens in
+WhatsApp — you can step away and inspect it from your phone on demand.
+
+The executor runs on a lightweight model (pennies per session). The strategist
+runs on a frontier model through its standard subscription. Three rounds costs
+less than a cup of coffee from a vending machine.
+
+Héyì depends on healthy infrastructure and human judgment. It reduces mistakes,
+but it does not eliminate them.
+
+---
+
+## The unlock
+
+The sandbox constraint that limits the executor is the same constraint that
+*creates* the collaboration. The executor can't fix its own code — so it
+messages the principal via WhatsApp. The principal opens the strategist,
+starts the confer, and walks away. Comes back when it's done.
+
+A reactive AI becomes a callable strategic layer, invoked by the autonomous
+agent when the work needs a second opinion — without the human typing the
+first prompt. Not full autonomy — bounded, governed, and structurally
+constrained.
+
+See [docs/REACTIVE-TO-AUTONOMOUS.md](docs/REACTIVE-TO-AUTONOMOUS.md) for
+the full treatment.
+
+---
+
+## What this is not
+
+Not a security framework — use [MoltGuard](https://github.com/openguardrails/openguardrails)
+or [Microsoft AGT](https://github.com/microsoft/agent-governance-toolkit) for that.
+Not a competitor to OpenClaw — complementary. Not an enterprise product — designed
+for a non-technical principal running a personal system. Not a proof of correctness
+— confer improves odds, it doesn't guarantee truth. Tool-interface agnostic —
+works whether your agent uses MCP, CLI, or raw bash.
+
+Héyì is a working pattern extracted from a real home deployment, not a product.
+Every claim is backed by something that happened.
+
+See [docs/DESIGN-PHILOSOPHY.md](docs/DESIGN-PHILOSOPHY.md) for the five
+principles, how they interlock, and the failures that shaped them.
+
+---
+
+## Evidence
+
+30+ confer sessions in 3 days. Real transcripts in [examples/](examples/),
+including a three-pass review of the design philosophy and this README itself
+— reviewed and tightened by the same process it describes.
+
+Héyì was built using Héyì.
+
+---
+
+## Origin
+
+Built by [Vincent Tan](https://github.com/tangerine4home) — a former SME
+managing director in Singapore, learning AI from scratch, running a home
+server for a family of three. No software background. No team. No budget
+beyond API costs.
+
+The name Héyì (合议) is Mandarin for "joint deliberation" — two minds
+checking each other to produce better decisions than one mind alone.
+
+The principles emerged from building, failing, and fixing — then looking
+back to understand why the fixes worked. That is the only reason they
+are credible.
+
+---
+
+## Status
+
+Early-stage. Patterns proven in production on
+[Tangerine Home](https://github.com/tangerine4home/tangerine-home).
+Framework extraction in progress.
+
+**Exists today:** design philosophy (v1.2), confer relay (Python), 30+ real
+transcripts, a running dual-agent system using these patterns daily.
+
+**Coming:** protocol spec, architecture guide, integration patterns.
+
+---
+
+## License
+
+MIT
+
+---
+
+*"Everyone's building guardrails for what agents do.
+We're enhancing how agents think."*
