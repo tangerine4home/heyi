@@ -144,7 +144,8 @@ Héyì was built using Héyì.
 Built by [Vincent Tan](https://github.com/tangerine4home) — a former SME
 managing director in Singapore, learning AI from scratch, running a home
 server for a family of three. No software background. No team. No budget
-beyond API costs.
+beyond API costs. The full story is at
+[The Accidental AI Builder](https://blog.tangerine-home.com).
 
 The name Héyì (合议) is Mandarin for "joint deliberation" — two minds
 checking each other to produce better decisions than one mind alone.
