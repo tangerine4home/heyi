@@ -1,3 +1,6 @@
+# Operational relay — real infra wiring, never publish (confer-loop.py is the public template)
+confer-jimi-live.py
+
 __pycache__/
 *.pyc
 *.pyo
