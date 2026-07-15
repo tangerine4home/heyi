@@ -81,10 +81,19 @@ current workflow, most tasks converge within about three rounds.
 - Surface ambiguity instead of hallucinating past it
 - Harden proposals — catch blind spots and tone down over-ambitious claims
 
-The relay is a small Python script. It sends a message to the executor's
-WhatsApp, polls the database for the reply, and returns it to the strategist.
-Each round takes a few minutes. The human-facing conversation happens in
-WhatsApp — you can step away and inspect it from your phone on demand.
+The relay is a small Python script. The transport depends on the executor
+surface: for a messaging-style executor it posts a message and polls the
+executor's datastore for the reply; for a streaming executor it reads the
+reply back inline on the same connection. Either way the strategist drives
+from its own interface, and each exchange is saved to a dated transcript with
+an auto-generated title and one-line outcome, so a folder of past confers
+stays navigable at a glance. Each round takes a few minutes, and the
+human-facing conversation can be inspected on demand.
+
+In our deployment the protocol runs across three surface-pairs — the
+strategist conferring with a messaging executor, the strategist conferring
+with a streaming coding executor, and the coding executor initiating a confer
+back to the messaging one — all sharing the same transcript logic.
 
 The executor runs on a lightweight model (pennies per session). The strategist
 runs on a frontier model through its standard subscription. Three rounds costs

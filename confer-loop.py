@@ -112,16 +112,24 @@ def poll_for_reply(after_ts: datetime) -> str:
 
 
 def append_transcript(topic: str, date_str: str, role: str, content: str):
-    """Append a turn to the confer transcript file."""
+    """Append a turn to the confer transcript file.
+
+    NOTE: the operational relays (confer-jimi-live.py, confer-workshop-live.py)
+    now use the shared `confer_common` module for a NAVIGABLE header — an
+    auto-generated title + one-line outcome instead of identical boilerplate.
+    This template keeps the simple version for clarity; to adopt the auto-header,
+    import confer_common and use ensure_header / append_turn / summarize /
+    patch_header (see confer-workshop-live.py for the pattern)."""
     path = Path(TRANSCRIPT_DIR) / f"confer-{date_str}-{topic}.md"
     label = "**Strategist:**" if role == "strategist" else "**Executor:**"
     entry = f"\n{label}\n{content}\n\n---\n"
     path.parent.mkdir(parents=True, exist_ok=True)
     if not path.exists():
         path.write_text(
-            f"# Confer Session: {topic}\n"
+            f"# Confer: <title>  ({topic})\n"
             f"**Date**: {date_str}\n"
-            f"**Proposals only** — nothing applied without human approval.\n\n---\n"
+            f"Outcome: <one-line outcome>\n"
+            f"Status: advisory — nothing applied without human approval.\n\n---\n"
         )
     with open(path, "a", encoding="utf-8") as f:
         f.write(entry)
