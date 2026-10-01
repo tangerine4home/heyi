@@ -174,6 +174,13 @@ Framework extraction in progress.
 **Exists today:** design philosophy (v1.2), confer relay (Python), 30+ real
 transcripts, a running dual-agent system using these patterns daily.
 
+**Update, October 2026.** In production the three bodies now meet in ONE room: the
+strategist joins the executor's coding workspace as a third, labelled speaker; the
+principal summons it by mentioning it in any thread, and the same act serves both
+design discussion and review of finished work. The original relay scripts in this repo
+(`confer-workshop-live.py`, `confer-loop.py`) are kept as the earlier reference
+implementation and are no longer maintained.
+
 **Coming:** protocol spec, architecture guide, integration patterns.
 
 ---
