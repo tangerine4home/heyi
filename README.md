@@ -167,12 +167,11 @@ are credible.
 
 ## Status
 
-Early-stage. Patterns proven in production on
-[Tangerine Home](https://github.com/tangerine4home/tangerine-home).
-Framework extraction in progress.
+Early-stage. The patterns run daily on Tangerine Home, a private home system
+(private beta — its code is not public). This repo is the public extraction.
 
 **Exists today:** design philosophy (v1.2), confer relay (Python), 30+ real
-transcripts, a running dual-agent system using these patterns daily.
+transcripts, and the three-body system that uses these patterns daily.
 
 **Update, October 2026.** In production the three bodies now meet in ONE room: the
 strategist joins the executor's coding workspace as a third, labelled speaker; the
@@ -181,7 +180,8 @@ design discussion and review of finished work. The original relay scripts in thi
 (`confer-workshop-live.py`, `confer-loop.py`) are kept as the earlier reference
 implementation and are no longer maintained.
 
-**Coming:** protocol spec, architecture guide, integration patterns.
+**Not written yet:** a protocol spec, an architecture guide, integration patterns —
+the working pattern in this repo is what exists.
 
 ---
 
