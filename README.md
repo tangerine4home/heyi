@@ -25,7 +25,7 @@ system has nobody to catch it.
 ## What Héyì does
 
 Héyì adds structured review between two different models — with human
-oversight — before consequential action. We call this the **three-body
+oversight — before consequential action. We call this the **multi-agent
 architecture**:
 
 **The Executor Layer** — an autonomous agent (like [OpenClaw](https://openclaw.ai)
@@ -171,9 +171,9 @@ Early-stage. The patterns run daily on Tangerine Home, a private home system
 (private beta — its code is not public). This repo is the public extraction.
 
 **Exists today:** design philosophy (v1.2), confer relay (Python), 30+ real
-transcripts, and the three-body system that uses these patterns daily.
+transcripts, and the multi-agent system that uses these patterns daily.
 
-**Update, October 2026.** In production the three bodies now meet in ONE room: the
+**Update, October 2026.** In production the agents and the principal now meet in ONE room: the
 strategist joins the executor's coding workspace as a third, labelled speaker; the
 principal summons it by mentioning it in any thread, and the same act serves both
 design discussion and review of finished work. The original relay scripts in this repo

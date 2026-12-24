@@ -217,7 +217,7 @@ The system is a system. Not a list.
 
 ## Known Tradeoffs
 
-**Dual-agent confer doubles token cost per interaction.** This is the honest
+**Multi-agent confer doubles token cost per interaction.** This is the honest
 cost of structural verification. The analogy is internet access in the late
 1990s — expensive, occasionally slow, directionally inevitable. Nobody in 1998
 said "email is too expensive, we'll stick with fax." The ones who built the
