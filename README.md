@@ -1,6 +1,6 @@
 # Héyì (合议)
 
-**Multi-model output enhancement layer for personal AI agents.**
+**Structured review between two AI models — and a human — before your agent acts.**
 
 You've installed your agent. You've locked down the sandbox. You've configured
 the allowlists. Your agent still hallucinated a report and you acted on it
